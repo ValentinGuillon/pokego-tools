@@ -1,16 +1,33 @@
 # PokeGo Tools
-An mobile application with a bunch of tools for Pokemon Go.
 
-## Ressources
-- [Figma](https://www.figma.com/design/8m9TpFR1ACPQC4pTdtcxwa)
+An Android application providing a collection of useful tools for Pokémon GO.
 
-## Tools
-- [X] Name Giver
-  - Create a formated name for a Pokemon, based on given stats and ivs. You can also mention if the pokemon is a shadow version.
+## Download
 
-- [X] Type Relations
-  - For chosen types, show how they are resistant and effective to/on others. 
- 
-- [ ] Charged Attack Time
-  - Tell how much time it takes to charge an charged attack, based on the immediate attack used. Could give multiple attacks, creating all couple possibility.
+Download the application from [GitHub Releases](https://github.com/ValentinGuillon/pokego-tools/releases).
 
+## Features
+
+- [x] **Name Giver** — Generate formatted Pokémon names based on stats, IVs and Shadow status.
+- [x] **Type Relations** — Display type resistances, weaknesses and effectiveness.
+- [ ] **Charged Attack Time** — Calculate the time required to charge attacks based on selected fast attacks.
+
+## Repository Structure
+
+- `app/` — Android application source code and resources.
+- `gradle/` — Gradle build configuration.
+- `tools/charged-attack-time/` — Python tools and Pokémon GO move data.
+
+## Development
+
+Open the repository root in Android Studio.
+
+The legacy project uses Gradle 8.7 and requires a compatible JDK, such as Java 17 or 21.
+
+## Design
+
+[Figma prototype](https://www.figma.com/design/8m9TpFR1ACPQC4pTdtcxwa/Apps--Pokego--Rating-List-?node-id=3-2)
+
+## Project Status
+
+The original application is preserved in the `legacy-v1.0` release. The project is undergoing modernization.

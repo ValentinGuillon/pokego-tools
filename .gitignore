@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Local IDE settings and build artifacts
+.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+__pycache__/
