@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="pokemon_type_names">Normal|Fighting|Flying|Poison|Ground|Rock|Bug|Ghost|Steel|Fire|Water|Grass|Electric|Psychic|Ice|Dragon|Dark|Fairy</string>
+    <string name="ng_result">Generated name</string>
+    <string name="ng_copy">Copy</string>
+    <string name="ng_complete">Select a Pokémon, three IVs and two moves.</string>
+    <string name="ng_nickname_format">Atk · IVs · Avg · Time · DPS · Charged</string>
+    <string name="ng_format_unavailable">These values do not fit the nickname format.</string>
+    <string name="ng_unreachable">This fast move cannot charge the selected move.</string>
+    <string name="ng_pokemon">Pokémon</string>
+    <string name="ng_temporary">Temporary evolution — move pool inherited from its parent form.</string>
+    <string name="ng_ivs">Individual values (IVs)</string>
+    <string name="ng_attack">Attack</string>
+    <string name="ng_defense">Defense</string>
+    <string name="ng_stamina">HP</string>
+    <string name="ng_shadow">Shadow</string>
+    <string name="ng_fast">Fast attack</string>
+    <string name="ng_charged">Charged attack</string>
+    <string name="ng_select_move">Select an attack</string>
+    <string name="ng_calculations">Calculated values</string>
+    <string name="ng_adjusted_attack">Adjusted attack: %1$d</string>
+    <string name="ng_average">Average defense / stamina: %1$d</string>
+    <string name="ng_charge_time">Charge time (rounded up): %1$d s</string>
+    <string name="ng_fast_dps">Fast DPS: %1$.1f · With STAB: %2$.1f</string>
+    <string name="ng_power">Charged power: %1$.1f · With STAB: %2$.1f</string>
+    <string name="ng_clear">Clear all</string>
+    <string name="ng_base_stats">Base stats: %1$d / %2$d / %3$d</string>
+    <string name="ng_query">Name or Pokédex number</string>
+    <string name="ng_no_results">No matching Pokémon</string>
+    <string name="ng_elite">Elite</string>
+    <string name="ng_special">Special move</string>
+    <string name="ng_purified">Purified</string>
+    <string name="ng_loading_done">Database ready</string>
+</resources>

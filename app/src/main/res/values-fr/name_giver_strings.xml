@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="pokemon_type_names">Normal|Combat|Vol|Poison|Sol|Roche|Insecte|Spectre|Acier|Feu|Eau|Plante|Électrik|Psy|Glace|Dragon|Ténèbres|Fée</string>
+    <string name="ng_result">Nom généré</string>
+    <string name="ng_copy">Copier</string>
+    <string name="ng_complete">Sélectionnez un Pokémon, trois IV et deux attaques.</string>
+    <string name="ng_nickname_format">Att. · IV · Moy. · Temps · DPS · Chargée</string>
+    <string name="ng_format_unavailable">Ces valeurs ne tiennent pas dans le format du nom.</string>
+    <string name="ng_unreachable">Cette attaque immédiate ne peut pas charger cette attaque.</string>
+    <string name="ng_pokemon">Pokémon</string>
+    <string name="ng_temporary">Évolution temporaire — attaques héritées de sa forme de base.</string>
+    <string name="ng_ivs">Valeurs individuelles (IV)</string>
+    <string name="ng_attack">Attaque</string>
+    <string name="ng_defense">Défense</string>
+    <string name="ng_stamina">PV</string>
+    <string name="ng_shadow">Obscur</string>
+    <string name="ng_fast">Attaque immédiate</string>
+    <string name="ng_charged">Attaque chargée</string>
+    <string name="ng_select_move">Sélectionner une attaque</string>
+    <string name="ng_calculations">Valeurs calculées</string>
+    <string name="ng_adjusted_attack">Attaque totale : %1$d</string>
+    <string name="ng_average">Moyenne défense / endurance : %1$d</string>
+    <string name="ng_charge_time">Temps de charge (arrondi au supérieur) : %1$d s</string>
+    <string name="ng_fast_dps">DPS immédiats : %1$.1f · Avec STAB : %2$.1f</string>
+    <string name="ng_power">Puissance chargée : %1$.1f · Avec STAB : %2$.1f</string>
+    <string name="ng_clear">Tout effacer</string>
+    <string name="ng_base_stats">Statistiques de base : %1$d / %2$d / %3$d</string>
+    <string name="ng_query">Nom ou numéro Pokédex</string>
+    <string name="ng_no_results">Aucun Pokémon correspondant</string>
+    <string name="ng_elite">Élite</string>
+    <string name="ng_special">Attaque spéciale</string>
+    <string name="ng_purified">Purifié</string>
+    <string name="ng_loading_done">Base prête</string>
+</resources>

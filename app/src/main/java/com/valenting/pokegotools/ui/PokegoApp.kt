@@ -31,7 +31,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -68,6 +67,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.valenting.pokegotools.R
+import com.valenting.pokegotools.calculation.NameGiverDraft
+import com.valenting.pokegotools.ui.namegiver.NameGiverDraftSaver
+import com.valenting.pokegotools.ui.namegiver.NameGiverScreen
 import com.valenting.pokegotools.data.CatalogRepository
 import com.valenting.pokegotools.data.DatabaseState
 import com.valenting.pokegotools.navigation.Destination
@@ -110,6 +112,7 @@ fun PokegoApp(onDarkThemeChanged: (Boolean) -> Unit = {}) {
     LaunchedEffect(repository) {
         databaseState = withContext(Dispatchers.IO) { repository.load() }
     }
+    var nameGiverDraft by rememberSaveable(stateSaver = NameGiverDraftSaver) { mutableStateOf(NameGiverDraft()) }
     var routeKeys by rememberSaveable { mutableStateOf(arrayListOf(Destination.HOME.key)) }
     val history = NavigationHistory.restore(routeKeys)
     val destination = history.current
@@ -155,21 +158,28 @@ fun PokegoApp(onDarkThemeChanged: (Boolean) -> Unit = {}) {
                     Column(Modifier.fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
                         .testTag("page-${screenDestination.key}")) {
-                        ScreenBar(
-                            destination = screenDestination,
-                            active = active,
-                            settings = settings,
-                            loading = databaseState == DatabaseState.Loading,
-                            onBack = { if (active) navigate(screenHistory.back()) },
-                            onHome = { if (active) navigate(NavigationHistory.home()) },
-                            onTheme = { if (active) updateSettings(settings.copy(theme = settings.theme.other())) },
-                            onLanguage = { if (active) updateSettings(settings.copy(language = settings.language.other())) },
-                            onDatabaseInfo = { if (active) databaseInfo = true }
-                        )
+                        val screenBar: @Composable () -> Unit = {
+                            ScreenBar(
+                                destination = screenDestination,
+                                active = active,
+                                settings = settings,
+                                loading = databaseState == DatabaseState.Loading,
+                                databaseReady = databaseState is DatabaseState.Ready,
+                                onBack = { if (active) navigate(screenHistory.back()) },
+                                onHome = { if (active) navigate(NavigationHistory.home()) },
+                                onTheme = { if (active) updateSettings(settings.copy(theme = settings.theme.other())) },
+                                onLanguage = { if (active) updateSettings(settings.copy(language = settings.language.other())) },
+                                onDatabaseInfo = { if (active) databaseInfo = true }
+                            )
+                        }
                         if (screenDestination == Destination.HOME) {
+                            screenBar()
                             HomeScreen(databaseState, active = active, homeVisit = homeVisit,
                                 onOpen = { if (active) navigate(screenHistory.open(it)) })
+                        } else if (screenDestination == Destination.NAME_GIVER) {
+                            NameGiverScreen(databaseState, nameGiverDraft, active, header = screenBar) { if (active) nameGiverDraft = it }
                         } else {
+                            screenBar()
                             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(appString(R.string.tool_placeholder), textAlign = TextAlign.Center)
@@ -184,7 +194,7 @@ fun PokegoApp(onDarkThemeChanged: (Boolean) -> Unit = {}) {
 }
 
 @Composable
-private fun ScreenBar(destination: Destination, active: Boolean, settings: UiSettings, loading: Boolean,
+internal fun ScreenBar(destination: Destination, active: Boolean, settings: UiSettings, loading: Boolean, databaseReady: Boolean,
                       onBack: () -> Unit, onHome: () -> Unit, onTheme: () -> Unit,
                       onLanguage: () -> Unit, onDatabaseInfo: () -> Unit) {
     // Do not retain an open popup when this page becomes inactive or returns.
@@ -206,9 +216,7 @@ private fun ScreenBar(destination: Destination, active: Boolean, settings: UiSet
                 style = MaterialTheme.typography.titleLarge)
         } else {
             Spacer(Modifier.weight(1f))
-            if (loading) {
-                CircularProgressIndicator(Modifier.size(18.dp).testTag("database-loading-indicator"), strokeWidth = 2.dp)
-            }
+            DatabaseLoadingLogo(loading = loading, ready = databaseReady)
         }
         Box {
             val menuLabel = appString(R.string.nav_menu)
@@ -283,8 +291,12 @@ private fun HomeScreen(state: DatabaseState, active: Boolean, homeVisit: Int, on
             Spacer(Modifier.height(8.dp))
             HomeToolButtons(onOpen)
             Spacer(Modifier.height(16.dp))
-            Text(databaseStatus(state), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
-                modifier = Modifier.testTag("database-status"))
+            // Successful loading is shown by the Pokeball animation. Keep only
+            // actionable status messages here; catalog counts remain in Database information.
+            if (state == DatabaseState.Missing || state is DatabaseState.Invalid) {
+                Text(databaseStatus(state), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+                    modifier = Modifier.testTag("database-status"))
+            }
         }
     }
 }
@@ -336,7 +348,7 @@ private fun databaseStatus(state: DatabaseState): String = when (state) {
 
 @Composable
 private fun DatabaseInfoDialog(state: DatabaseState, language: UiLanguage, onDismiss: () -> Unit) {
-    val formatter = remember(language) { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
+    val formatter = remember(language) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
         .withLocale(language.locale).withZone(ZoneId.systemDefault()) }
     AlertDialog(onDismissRequest = onDismiss,
         title = { Text(appString(R.string.database_information), modifier = Modifier.testTag("database-info-title")) },

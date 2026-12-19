@@ -1,12 +1,14 @@
 package com.valenting.pokegotools
 
 import android.os.Build
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.valenting.pokegotools.navigation.Destination
@@ -237,13 +239,21 @@ class FoundationTest {
         composeRule.onNodeWithTag("screen-name-giver").assertIsDisplayed()
         composeRule.onNodeWithTag("overflow-menu").performClick()
         composeRule.onNodeWithTag("return-home").assertIsDisplayed()
+        composeRule.waitForIdle()
 
         // Inspect intermediate animation frames, not only the settled screen.
+        // Invoke the popup's click action synchronously before stepping the
+        // animation clock. Ordinary touchscreen navigation is covered by
+        // allFiveToolsOpenAndReturnHome and the other navigation tests.
         composeRule.mainClock.autoAdvance = false
         try {
-            composeRule.onNodeWithTag("return-home").performClick()
+            composeRule.onNodeWithTag("return-home")
+                .performSemanticsAction(SemanticsActions.OnClick) { click ->
+                    assertTrue("Return to Home action must be handled", click())
+                }
             for (step in listOf(48L, 64L, 64L, 64L, 160L)) {
                 composeRule.mainClock.advanceTimeBy(step)
+                composeRule.waitForIdle()
                 composeRule.onNodeWithTag("toggle-theme").assertDoesNotExist()
                 composeRule.onNodeWithTag("toggle-language").assertDoesNotExist()
                 composeRule.onNodeWithTag("database-info").assertDoesNotExist()
@@ -252,8 +262,12 @@ class FoundationTest {
         } finally {
             composeRule.mainClock.autoAdvance = true
         }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("page-name-giver").assertDoesNotExist()
+        composeRule.onNodeWithTag("page-home").assertIsDisplayed()
         composeRule.onNodeWithTag("screen-home").performScrollTo().assertIsDisplayed()
         menuItem("database-info")
+        composeRule.onNodeWithTag("database-info-title").assertIsDisplayed()
         composeRule.onNodeWithTag("close-database-info").performClick()
     }
 
