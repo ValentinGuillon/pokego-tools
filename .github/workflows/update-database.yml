@@ -15,19 +15,24 @@ permissions:
   contents: read
 
 concurrency:
-  group: pokego-database-state
+  group: pokego-data-publication
   cancel-in-progress: false
 
 jobs:
   check:
     # Do not let a manually selected feature branch write the persistent state.
-    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    if: github.repository == 'ValentinGuillon/pokego-tools' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
+    defaults:
+      run:
+        working-directory: source
     steps:
       - uses: actions/checkout@v6
+        with:
+          path: source
       - name: Read previous check status
         run: |
           python3 tools/game-master/state_branch.py read --state-dir "$RUNNER_TEMP/pokego-state"
@@ -55,8 +60,60 @@ jobs:
           else
             echo 'No new candidate; delivery preview skipped.'
           fi
+      - name: Check distribution approval and catalog review
+        id: gate
+        env:
+          DATA_PUBLICATION_APPROVED: ${{ vars.DATA_PUBLICATION_APPROVED == 'true' }}
+        run: |
+          python3 tools/game-master/publish.py gate --status "$RUNNER_TEMP/pokego-review/status.json"
+      - name: Check out data repository only if approved and reviewed
+        if: steps.gate.outputs.allowed == 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: ValentinGuillon/pokego-tools-data
+          ref: main
+          path: data
+          ssh-key: ${{ secrets.DATA_DEPLOY_KEY }}
+          ssh-strict: true
+          persist-credentials: true
+      - name: Compare with the last published database
+        if: steps.gate.outputs.allowed == 'true'
+        id: plan
+        env:
+          DATA_PUBLICATION_APPROVED: ${{ vars.DATA_PUBLICATION_APPROVED == 'true' }}
+        run: |
+          python3 tools/game-master/publish.py plan \
+            --status "$RUNNER_TEMP/pokego-review/status.json" \
+            --candidate "$RUNNER_TEMP/pokego-review" --directory ../data
+      - name: Rebuild a previously validated but unpublished candidate
+        if: steps.plan.outputs.action == 'extract'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/game-master/sync_database.py --force \
+            --state "$RUNNER_TEMP/pokego-review/status.json" \
+            --output "$RUNNER_TEMP/pokego-publish-review"
+      - name: Publish reviewed database and verify public download
+        if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'extract'
+        env:
+          DATA_PUBLICATION_APPROVED: ${{ vars.DATA_PUBLICATION_APPROVED == 'true' }}
+        run: |
+          candidate="$RUNNER_TEMP/pokego-review"
+          if [[ -f "$RUNNER_TEMP/pokego-publish-review/status.json" ]]; then
+            candidate="$RUNNER_TEMP/pokego-publish-review"
+          fi
+          python3 tools/game-master/publish.py publish --candidate "$candidate" --directory ../data
+      - name: Verify unchanged published database remains publicly accessible
+        if: steps.plan.outputs.action == 'unchanged'
+        env:
+          DATA_PUBLICATION_APPROVED: ${{ vars.DATA_PUBLICATION_APPROVED == 'true' }}
+        run: |
+          python3 tools/game-master/publish.py verify-current --directory ../data
       - name: Save successful check status (not the database)
         run: |
+          status="$RUNNER_TEMP/pokego-review/status.json"
+          if [[ -f "$RUNNER_TEMP/pokego-publish-review/status.json" ]]; then
+            status="$RUNNER_TEMP/pokego-publish-review/status.json"
+          fi
           python3 tools/game-master/state_branch.py write \
-            --state-dir "$RUNNER_TEMP/pokego-state" \
-            --status "$RUNNER_TEMP/pokego-review/status.json"
+            --state-dir "$RUNNER_TEMP/pokego-state" --status "$status"
