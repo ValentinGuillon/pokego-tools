@@ -22,7 +22,7 @@ Download the application from [GitHub Releases](https://github.com/ValentinGuill
 
 Open the repository root in Android Studio.
 
-The legacy project uses Gradle 8.7 and requires a compatible JDK, such as Java 17 or 21.
+The project uses Gradle 9.6.0 and recommends JDK 21 for development.
 
 ## Design
 
