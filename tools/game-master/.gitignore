@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+candidate-database.json
+audit-report.json
+
+app-database.json
+app-database-manifest.json
+
+database-changelog.json
