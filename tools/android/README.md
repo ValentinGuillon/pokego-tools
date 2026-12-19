@@ -73,3 +73,21 @@ catalog. No new dependency or database schema is needed.
   The final nickname format and UI remain for later stages.
 
 Run `./gradlew :app:testDebugUnitTest` for the calculation regression tests.
+
+## Stage 16: Home, themes and navigation
+
+The Home layout adapts the supplied reference screenshot to five tools. The
+light palette remains yellow/blue; the navy/yellow dark palette is provisional.
+Both app preferences are stored in private SharedPreferences, using the device
+language and theme as defaults (unsupported languages default to English).
+Language changes are immediate and limited to app UI labels. Use `appString`
+inside the `AppStrings` scope for future translated UI text; catalog names and
+system locale are unchanged. No extra dependencies are needed.
+
+The shared overflow menu provides Home (from tools), theme, language and
+read-only database information. The Home spinner indicates local loading only;
+network updates, publication/install/check dates and changelog arrive later.
+Route history survives activity recreation; Back pops one route and Return to
+Home clears the stack. Tool-specific state and cross-tool links are not yet
+implemented. The five tool bodies remain placeholders. No new database assets
+or graphical resources are included.

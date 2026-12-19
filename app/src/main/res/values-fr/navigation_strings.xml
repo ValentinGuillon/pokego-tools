@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Retour</string>
+    <string name="nav_menu">Plus d’options</string>
+    <string name="nav_return_home">Retour à l’accueil</string>
+    <string name="nav_close">Fermer</string>
+    <string name="theme_switch_light">Mode clair</string>
+    <string name="theme_switch_dark">Mode sombre</string>
+    <string name="language_switch">Langue : %1$s</string>
+    <string name="database_information">Informations sur la base de données</string>
+    <string name="database_game_master_date">Game Master : %1$s</string>
+    <string name="database_date_unknown">Inconnue</string>
+    <string name="database_schema">Schéma de la base : %1$d</string>
+    <string name="database_preview_only">Aperçu de développement local (non publié)</string>
+    <string name="database_publication_date">Publication : %1$s</string>
+    <string name="database_updates_later">Les mises à jour automatiques et le journal des modifications seront ajoutés ultérieurement.</string>
+</resources>
