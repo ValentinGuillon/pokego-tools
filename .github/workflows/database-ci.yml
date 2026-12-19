@@ -7,11 +7,13 @@ on:
       - 'tools/game-master/**'
       - '.github/workflows/database-ci.yml'
       - '.github/workflows/update-database.yml'
+      - '.github/workflows/test-database-publication.yml'
   pull_request:
     paths:
       - 'tools/game-master/**'
       - '.github/workflows/database-ci.yml'
       - '.github/workflows/update-database.yml'
+      - '.github/workflows/test-database-publication.yml'
 
 permissions:
   contents: read

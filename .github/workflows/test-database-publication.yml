@@ -1,0 +1,67 @@
+name: Test database publication
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pokego-data-publication
+  cancel-in-progress: false
+
+jobs:
+  synthetic-publication:
+    if: github.repository == 'ValentinGuillon/pokego-tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm deploy key is configured
+        env:
+          KEY_CONFIGURED: ${{ secrets.DATA_DEPLOY_KEY != '' }}
+        run: |
+          if [[ "$KEY_CONFIGURED" != 'true' ]]; then
+            echo 'Missing DATA_DEPLOY_KEY repository secret.' >&2
+            exit 1
+          fi
+      - name: Check out publication test code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: source
+      - name: Check out data repository using its deploy key
+        uses: actions/checkout@v6
+        with:
+          repository: ValentinGuillon/pokego-tools-data
+          ref: main
+          path: data
+          ssh-key: ${{ secrets.DATA_DEPLOY_KEY }}
+          ssh-strict: true
+          persist-credentials: true
+      - name: Publish only the synthetic test fixture
+        run: |
+          python3 source/tools/game-master/publication_test.py prepare --directory data/publication-test
+          git -C data add -- publication-test/manifest.json publication-test/fixture.json.gz
+          if git -C data diff --cached --quiet; then
+            echo 'Synthetic fixture already exists; no commit necessary.'
+          else
+            git -C data -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Verify synthetic database publication'
+            git -C data push origin HEAD:refs/heads/main
+          fi
+      - name: Verify unauthenticated public download
+        run: |
+          commit=$(git -C data rev-parse HEAD)
+          directory="$RUNNER_TEMP/publication-test"
+          mkdir "$directory"
+          base="https://raw.githubusercontent.com/ValentinGuillon/pokego-tools-data/$commit/publication-test"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 20 \
+            "$base/manifest.json" -o "$directory/manifest.json"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 20 \
+            "$base/fixture.json.gz" -o "$directory/fixture.json.gz"
+          python3 source/tools/game-master/publication_test.py verify --directory "$directory"
+          printf '%s\n' '## Synthetic publication test' \
+            '- Cross-repository checkout and publication: OK' \
+            '- Unauthenticated public download and SHA-256 verification: OK' \
+            '- No Game Master or Pokemon data published.' >> "$GITHUB_STEP_SUMMARY"
