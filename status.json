@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "combatProfiles": 1196,
+    "forms": 2472,
+    "moves": 326,
+    "species": 1024,
+    "temporaryVariants": 61
+  },
+  "gameMasterTimestampMs": 1787902550208,
+  "lastCheckResult": "initial-candidate",
+  "lastSuccessfulCheckAt": "2026-12-19T04:03:28Z",
+  "lastSuccessfulExtractionAt": "2026-12-19T04:03:28Z",
+  "lastValidatedContentSha256": "06c5122852f2373c77f4408fbd83df90cbc620a1dbd141b80b9d3aedfb1dd26d",
+  "pendingReview": [
+    "Review remaining form labels and validate GO-specific translations",
+    "Review conflicting source profiles and choose default display policy; form identities retained",
+    "Obtainability and special move policy",
+    "Review temporary evolution availability and generated French names"
+  ],
+  "pipelineSha256": "487bb04f165915099cb997351dabba684b70fa79de720d114636c0af05ba5585",
+  "publicationDecision": "blocked-review-only",
+  "publicationEnabled": false,
+  "sourceMode": "github",
+  "sources": {
+    "english-apk.txt": {
+      "blobSha": "abb2115cc51a7be1d6ead5485dc60cd1063db35b",
+      "commitSha": "db10df75d6f6f92018d9786af0aecc238fecc4ef",
+      "lastChangedAt": "2025-08-24T04:27:53Z",
+      "path": "Texts/Latest APK/English.txt",
+      "repository": "PokeMiners/pogo_assets",
+      "sizeBytes": 3817972
+    },
+    "english-remote.txt": {
+      "blobSha": "c21189982460900adf487182ff4fd1103f55d5ef",
+      "commitSha": "db10df75d6f6f92018d9786af0aecc238fecc4ef",
+      "lastChangedAt": "2025-08-24T04:27:53Z",
+      "path": "Texts/Latest Remote/English.txt",
+      "repository": "PokeMiners/pogo_assets",
+      "sizeBytes": 55806
+    },
+    "french-apk.txt": {
+      "blobSha": "b60004dbb7b024fe706fed38f4439df432485f7e",
+      "commitSha": "db10df75d6f6f92018d9786af0aecc238fecc4ef",
+      "lastChangedAt": "2025-08-24T04:27:53Z",
+      "path": "Texts/Latest APK/French.txt",
+      "repository": "PokeMiners/pogo_assets",
+      "sizeBytes": 4154678
+    },
+    "french-remote.txt": {
+      "blobSha": "f4fef6d6f7c78133eef8e1664676c31aa3f5b3a4",
+      "commitSha": "db10df75d6f6f92018d9786af0aecc238fecc4ef",
+      "lastChangedAt": "2025-08-24T04:27:53Z",
+      "path": "Texts/Latest Remote/French.txt",
+      "repository": "PokeMiners/pogo_assets",
+      "sizeBytes": 60377
+    },
+    "latest.json": {
+      "blobSha": "fa0d638806324556ada89ea162f30fd79af31f2e",
+      "commitSha": "8e227be44f288d34463e23bf04e9b564d3c16f79",
+      "lastChangedAt": "2026-08-29T12:08:01Z",
+      "path": "latest/latest.json",
+      "repository": "PokeMiners/game_masters",
+      "sizeBytes": 19522222
+    },
+    "timestamp.txt": {
+      "blobSha": "1e13abb3356ccffbb525cc063479dbd11ff8416a",
+      "commitSha": "8e227be44f288d34463e23bf04e9b564d3c16f79",
+      "lastChangedAt": "2026-08-29T12:08:01Z",
+      "path": "latest/timestamp.txt",
+      "repository": "PokeMiners/game_masters",
+      "sizeBytes": 13
+    }
+  },
+  "stateVersion": 1
+}
