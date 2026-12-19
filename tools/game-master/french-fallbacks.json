@@ -1,0 +1,854 @@
+{
+  "version": 1,
+  "species": {
+    "1009": {
+      "speciesId": "WALKINGWAKE",
+      "nameFr": "Serpente-Eau",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1010": {
+      "speciesId": "IRONLEAVES",
+      "nameFr": "Vert-de-Fer",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1011": {
+      "speciesId": "DIPPLIN",
+      "nameFr": "Pomdramour",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1012": {
+      "speciesId": "POLTCHAGEIST",
+      "nameFr": "Poltchageist",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1013": {
+      "speciesId": "SINISTCHA",
+      "nameFr": "Théffroyable",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1014": {
+      "speciesId": "OKIDOGI",
+      "nameFr": "Félicanis",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1015": {
+      "speciesId": "MUNKIDORI",
+      "nameFr": "Fortusimia",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1016": {
+      "speciesId": "FEZANDIPITI",
+      "nameFr": "Favianos",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1017": {
+      "speciesId": "OGERPON",
+      "nameFr": "Ogerpon",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1018": {
+      "speciesId": "ARCHALUDON",
+      "nameFr": "Pondralugon",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1019": {
+      "speciesId": "HYDRAPPLE",
+      "nameFr": "Pomdorochi",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1020": {
+      "speciesId": "GOUGINGFIRE",
+      "nameFr": "Feu-Perçant",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1021": {
+      "speciesId": "RAGINGBOLT",
+      "nameFr": "Ire-Foudre",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1022": {
+      "speciesId": "IRONBOULDER",
+      "nameFr": "Roc-de-Fer",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1023": {
+      "speciesId": "IRONCROWN",
+      "nameFr": "Chef-de-Fer",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1024": {
+      "speciesId": "TERAPAGOS",
+      "nameFr": "Terapagos",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    },
+    "1025": {
+      "speciesId": "PECHARUNT",
+      "nameFr": "Pêchaminus",
+      "source": "https://www.pokepedia.fr/Liste_des_Pok%C3%A9mon_dans_l%27ordre_du_Pok%C3%A9dex_National"
+    }
+  },
+  "moves": {
+    "489": {
+      "templateName": "SECRET_SWORD",
+      "nameFr": "Lame Ointe",
+      "source": "https://www.pokepedia.fr/Lame_Ointe"
+    },
+    "490": {
+      "templateName": "BEAK_BLAST",
+      "nameFr": "Bec-Canon",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Beak_Blast"
+    },
+    "491": {
+      "templateName": "MIND_BLOWN",
+      "nameFr": "Caboche-Kaboum",
+      "source": "https://www.pokepedia.fr/Caboche-Kaboum"
+    },
+    "492": {
+      "templateName": "DRUM_BEATING",
+      "nameFr": "Tambour Battant",
+      "source": "https://www.pokepedia.fr/Tambour_Battant"
+    },
+    "493": {
+      "templateName": "PYROBALL",
+      "nameFr": "Ballon Brûlant",
+      "source": "https://www.pokepedia.fr/Ballon_Br%C3%BBlant"
+    },
+    "494": {
+      "templateName": "GIGATON_HAMMER",
+      "nameFr": "Marteau Mastoc",
+      "source": "https://www.pokepedia.fr/Marteau_Mastoc"
+    },
+    "497": {
+      "templateName": "PLASMA_FISTS",
+      "nameFr": "Plasma Punch",
+      "source": "https://www.pokepedia.fr/Plasma_Punch"
+    },
+    "590": {
+      "templateName": "GLAIVE_RUSH",
+      "nameFr": "Charge Glaive",
+      "source": "https://www.pokepedia.fr/Charge_Glaive"
+    },
+    "592": {
+      "templateName": "SNIPE_SHOT",
+      "nameFr": "Tir de Précision",
+      "source": "https://www.pokepedia.fr/Tir_de_Pr%C3%A9cision"
+    },
+    "593": {
+      "templateName": "DIVE",
+      "nameFr": "Plongée",
+      "source": "https://www.pokepedia.fr/Plong%C3%A9e"
+    }
+  },
+  "forms": {
+    "DEOXYS_ATTACK": {
+      "speciesId": "DEOXYS",
+      "nameFr": "Forme Attaque",
+      "source": "https://www.pokepedia.fr/Deoxys"
+    },
+    "DEOXYS_DEFENSE": {
+      "speciesId": "DEOXYS",
+      "nameFr": "Forme Défense",
+      "source": "https://www.pokepedia.fr/Deoxys"
+    },
+    "DEOXYS_SPEED": {
+      "speciesId": "DEOXYS",
+      "nameFr": "Forme Vitesse",
+      "source": "https://www.pokepedia.fr/Deoxys"
+    },
+    "TAUROS_PALDEA_AQUA": {
+      "speciesId": "TAUROS",
+      "nameFr": "Race Aquatique",
+      "source": "https://www.pokepedia.fr/Tauros_de_Paldea"
+    },
+    "TAUROS_PALDEA_BLAZE": {
+      "speciesId": "TAUROS",
+      "nameFr": "Race Flamboyante",
+      "source": "https://www.pokepedia.fr/Tauros_de_Paldea"
+    },
+    "TAUROS_PALDEA_COMBAT": {
+      "speciesId": "TAUROS",
+      "nameFr": "Race Combative",
+      "source": "https://www.pokepedia.fr/Tauros_de_Paldea"
+    }
+  },
+  "regionalForms": {
+    "ALOLA": {
+      "nameFr": "Forme d’Alola",
+      "source": "French regional form naming convention; review label, not a GO resource key"
+    },
+    "GALARIAN": {
+      "nameFr": "Forme de Galar",
+      "source": "French regional form naming convention; review label, not a GO resource key"
+    },
+    "HISUIAN": {
+      "nameFr": "Forme de Hisui",
+      "source": "French regional form naming convention; review label, not a GO resource key"
+    },
+    "PALDEA": {
+      "nameFr": "Forme de Paldea",
+      "source": "French regional form naming convention; review label, not a GO resource key"
+    }
+  },
+  "reviewedGoForms": {
+    "BURMY_PLANT": {
+      "speciesId": "BURMY",
+      "expectedGoLabel": "Cape Plante",
+      "nameFr": "Cape Plante",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "BURMY_SANDY": {
+      "speciesId": "BURMY",
+      "expectedGoLabel": "Cape Sable",
+      "nameFr": "Cape Sable",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "BURMY_TRASH": {
+      "speciesId": "BURMY",
+      "expectedGoLabel": "Cape Déchet",
+      "nameFr": "Cape Déchet",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "CHERRIM_OVERCAST": {
+      "speciesId": "CHERRIM",
+      "expectedGoLabel": "Temps Couvert",
+      "nameFr": "Temps Couvert",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "CHERRIM_SUNNY": {
+      "speciesId": "CHERRIM",
+      "expectedGoLabel": "Temps Ensoleillé",
+      "nameFr": "Temps Ensoleillé",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ROTOM_FAN": {
+      "speciesId": "ROTOM",
+      "expectedGoLabel": "Motisma Hélice",
+      "nameFr": "Motisma Hélice",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ROTOM_FROST": {
+      "speciesId": "ROTOM",
+      "expectedGoLabel": "Motisma Froid",
+      "nameFr": "Motisma Froid",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ROTOM_HEAT": {
+      "speciesId": "ROTOM",
+      "expectedGoLabel": "Motisma Chaleur",
+      "nameFr": "Motisma Chaleur",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ROTOM_MOW": {
+      "speciesId": "ROTOM",
+      "expectedGoLabel": "Motisma Tonte",
+      "nameFr": "Motisma Tonte",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ROTOM_WASH": {
+      "speciesId": "ROTOM",
+      "expectedGoLabel": "Motisma Lavage",
+      "nameFr": "Motisma Lavage",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "DIALGA_ORIGIN": {
+      "speciesId": "DIALGA",
+      "expectedGoLabel": "Forme Originelle",
+      "nameFr": "Forme Originelle",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "PALKIA_ORIGIN": {
+      "speciesId": "PALKIA",
+      "expectedGoLabel": "Forme Originelle",
+      "nameFr": "Forme Originelle",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GIRATINA_ALTERED": {
+      "speciesId": "GIRATINA",
+      "expectedGoLabel": "Forme Alternative",
+      "nameFr": "Forme Alternative",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GIRATINA_ORIGIN": {
+      "speciesId": "GIRATINA",
+      "expectedGoLabel": "Forme Originelle",
+      "nameFr": "Forme Originelle",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "SHAYMIN_LAND": {
+      "speciesId": "SHAYMIN",
+      "expectedGoLabel": "Forme Terrestre",
+      "nameFr": "Forme Terrestre",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "SHAYMIN_SKY": {
+      "speciesId": "SHAYMIN",
+      "expectedGoLabel": "Forme Céleste",
+      "nameFr": "Forme Céleste",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "DARMANITAN_STANDARD": {
+      "speciesId": "DARMANITAN",
+      "expectedGoLabel": "Mode Normal",
+      "nameFr": "Mode Normal",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "TORNADUS_INCARNATE": {
+      "speciesId": "TORNADUS",
+      "expectedGoLabel": "Forme Avatar",
+      "nameFr": "Forme Avatar",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "TORNADUS_THERIAN": {
+      "speciesId": "TORNADUS",
+      "expectedGoLabel": "Forme Totémique",
+      "nameFr": "Forme Totémique",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "THUNDURUS_INCARNATE": {
+      "speciesId": "THUNDURUS",
+      "expectedGoLabel": "Forme Avatar",
+      "nameFr": "Forme Avatar",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "THUNDURUS_THERIAN": {
+      "speciesId": "THUNDURUS",
+      "expectedGoLabel": "Forme Totémique",
+      "nameFr": "Forme Totémique",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "LANDORUS_INCARNATE": {
+      "speciesId": "LANDORUS",
+      "expectedGoLabel": "Forme Avatar",
+      "nameFr": "Forme Avatar",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "LANDORUS_THERIAN": {
+      "speciesId": "LANDORUS",
+      "expectedGoLabel": "Forme Totémique",
+      "nameFr": "Forme Totémique",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "KYUREM_BLACK": {
+      "speciesId": "KYUREM",
+      "expectedGoLabel": "Kyurem Noir",
+      "nameFr": "Kyurem Noir",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "KYUREM_WHITE": {
+      "speciesId": "KYUREM",
+      "expectedGoLabel": "Kyurem Blanc",
+      "nameFr": "Kyurem Blanc",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "MELOETTA_ARIA": {
+      "speciesId": "MELOETTA",
+      "expectedGoLabel": "Forme Chant",
+      "nameFr": "Forme Chant",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "MELOETTA_PIROUETTE": {
+      "speciesId": "MELOETTA",
+      "expectedGoLabel": "Forme Danse",
+      "nameFr": "Forme Danse",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GENESECT_BURN": {
+      "speciesId": "GENESECT",
+      "expectedGoLabel": "Module Pyro",
+      "nameFr": "Module Pyro",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GENESECT_CHILL": {
+      "speciesId": "GENESECT",
+      "expectedGoLabel": "Module Cryo",
+      "nameFr": "Module Cryo",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GENESECT_DOUSE": {
+      "speciesId": "GENESECT",
+      "expectedGoLabel": "Module Aqua",
+      "nameFr": "Module Aqua",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GENESECT_SHOCK": {
+      "speciesId": "GENESECT",
+      "expectedGoLabel": "Module Choc",
+      "nameFr": "Module Choc",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_ARCHIPELAGO": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Archipel",
+      "nameFr": "Motif Archipel",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_CONTINENTAL": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Continent",
+      "nameFr": "Motif Continent",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_ELEGANT": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Monarchie",
+      "nameFr": "Motif Monarchie",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_FANCY": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Fantaisie",
+      "nameFr": "Motif Fantaisie",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_GARDEN": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Verdure",
+      "nameFr": "Motif Verdure",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_HIGH_PLAINS": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Sécheresse",
+      "nameFr": "Motif Sécheresse",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_ICY_SNOW": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Blizzard",
+      "nameFr": "Motif Blizzard",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_JUNGLE": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Jungle",
+      "nameFr": "Motif Jungle",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_MARINE": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Rivage",
+      "nameFr": "Motif Rivage",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_MEADOW": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Floraison",
+      "nameFr": "Motif Floraison",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_MODERN": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Métropole",
+      "nameFr": "Motif Métropole",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_MONSOON": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Cyclone",
+      "nameFr": "Motif Cyclone",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_OCEAN": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Soleil Levant",
+      "nameFr": "Motif Soleil Levant",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_POKEBALL": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Poké Ball",
+      "nameFr": "Motif Poké Ball",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_POLAR": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Banquise",
+      "nameFr": "Motif Banquise",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_RIVER": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Delta",
+      "nameFr": "Motif Delta",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_SANDSTORM": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Sable",
+      "nameFr": "Motif Sable",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_SAVANNA": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Mangrove",
+      "nameFr": "Motif Mangrove",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_SUN": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Zénith",
+      "nameFr": "Motif Zénith",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "VIVILLON_TUNDRA": {
+      "speciesId": "VIVILLON",
+      "expectedGoLabel": "Motif Glace",
+      "nameFr": "Motif Glace",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLABEBE_BLUE": {
+      "speciesId": "FLABEBE",
+      "expectedGoLabel": "Fleur Bleue",
+      "nameFr": "Fleur Bleue",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLABEBE_ORANGE": {
+      "speciesId": "FLABEBE",
+      "expectedGoLabel": "Fleur Orange",
+      "nameFr": "Fleur Orange",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLABEBE_RED": {
+      "speciesId": "FLABEBE",
+      "expectedGoLabel": "Fleur Rouge",
+      "nameFr": "Fleur Rouge",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLABEBE_WHITE": {
+      "speciesId": "FLABEBE",
+      "expectedGoLabel": "Fleur Blanche",
+      "nameFr": "Fleur Blanche",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLABEBE_YELLOW": {
+      "speciesId": "FLABEBE",
+      "expectedGoLabel": "Fleur Jaune",
+      "nameFr": "Fleur Jaune",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLOETTE_BLUE": {
+      "speciesId": "FLOETTE",
+      "expectedGoLabel": "Fleur Bleue",
+      "nameFr": "Fleur Bleue",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLOETTE_ORANGE": {
+      "speciesId": "FLOETTE",
+      "expectedGoLabel": "Fleur Orange",
+      "nameFr": "Fleur Orange",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLOETTE_RED": {
+      "speciesId": "FLOETTE",
+      "expectedGoLabel": "Fleur Rouge",
+      "nameFr": "Fleur Rouge",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLOETTE_WHITE": {
+      "speciesId": "FLOETTE",
+      "expectedGoLabel": "Fleur Blanche",
+      "nameFr": "Fleur Blanche",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLOETTE_YELLOW": {
+      "speciesId": "FLOETTE",
+      "expectedGoLabel": "Fleur Jaune",
+      "nameFr": "Fleur Jaune",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLORGES_BLUE": {
+      "speciesId": "FLORGES",
+      "expectedGoLabel": "Fleur Bleue",
+      "nameFr": "Fleur Bleue",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLORGES_ORANGE": {
+      "speciesId": "FLORGES",
+      "expectedGoLabel": "Fleur Orange",
+      "nameFr": "Fleur Orange",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLORGES_RED": {
+      "speciesId": "FLORGES",
+      "expectedGoLabel": "Fleur Rouge",
+      "nameFr": "Fleur Rouge",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLORGES_WHITE": {
+      "speciesId": "FLORGES",
+      "expectedGoLabel": "Fleur Blanche",
+      "nameFr": "Fleur Blanche",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FLORGES_YELLOW": {
+      "speciesId": "FLORGES",
+      "expectedGoLabel": "Fleur Jaune",
+      "nameFr": "Fleur Jaune",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_DANDY": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Monsieur",
+      "nameFr": "Coupe Monsieur",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_DEBUTANTE": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Demoiselle",
+      "nameFr": "Coupe Demoiselle",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_DIAMOND": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Diamant",
+      "nameFr": "Coupe Diamant",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_HEART": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Cœur",
+      "nameFr": "Coupe Cœur",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_KABUKI": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Kabuki",
+      "nameFr": "Coupe Kabuki",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_LA_REINE": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Reine",
+      "nameFr": "Coupe Reine",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_MATRON": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Madame",
+      "nameFr": "Coupe Madame",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_NATURAL": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Forme Sauvage",
+      "nameFr": "Forme Sauvage",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_PHARAOH": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Pharaon",
+      "nameFr": "Coupe Pharaon",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "FURFROU_STAR": {
+      "speciesId": "FURFROU",
+      "expectedGoLabel": "Coupe Étoile",
+      "nameFr": "Coupe Étoile",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "AEGISLASH_BLADE": {
+      "speciesId": "AEGISLASH",
+      "expectedGoLabel": "Forme Assaut",
+      "nameFr": "Forme Assaut",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "AEGISLASH_SHIELD": {
+      "speciesId": "AEGISLASH",
+      "expectedGoLabel": "Forme Parade",
+      "nameFr": "Forme Parade",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "PUMPKABOO_AVERAGE": {
+      "speciesId": "PUMPKABOO",
+      "expectedGoLabel": "Taille Normale",
+      "nameFr": "Taille Normale",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "PUMPKABOO_LARGE": {
+      "speciesId": "PUMPKABOO",
+      "expectedGoLabel": "Taille Maxi",
+      "nameFr": "Taille Maxi",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "PUMPKABOO_SMALL": {
+      "speciesId": "PUMPKABOO",
+      "expectedGoLabel": "Taille Mini",
+      "nameFr": "Taille Mini",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "PUMPKABOO_SUPER": {
+      "speciesId": "PUMPKABOO",
+      "expectedGoLabel": "Taille Ultra",
+      "nameFr": "Taille Ultra",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GOURGEIST_AVERAGE": {
+      "speciesId": "GOURGEIST",
+      "expectedGoLabel": "Taille Normale",
+      "nameFr": "Taille Normale",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GOURGEIST_LARGE": {
+      "speciesId": "GOURGEIST",
+      "expectedGoLabel": "Taille Maxi",
+      "nameFr": "Taille Maxi",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GOURGEIST_SMALL": {
+      "speciesId": "GOURGEIST",
+      "expectedGoLabel": "Taille Mini",
+      "nameFr": "Taille Mini",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "GOURGEIST_SUPER": {
+      "speciesId": "GOURGEIST",
+      "expectedGoLabel": "Taille Ultra",
+      "nameFr": "Taille Ultra",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ZYGARDE_COMPLETE_FIFTY_PERCENT": {
+      "speciesId": "ZYGARDE",
+      "expectedGoLabel": "Forme 50 %",
+      "nameFr": "Forme 50 %",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ZYGARDE_COMPLETE_TEN_PERCENT": {
+      "speciesId": "ZYGARDE",
+      "expectedGoLabel": "Forme 10 %",
+      "nameFr": "Forme 10 %",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "HOOPA_CONFINED": {
+      "speciesId": "HOOPA",
+      "expectedGoLabel": "Hoopa Enchaîné",
+      "nameFr": "Hoopa Enchaîné",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "HOOPA_UNBOUND": {
+      "speciesId": "HOOPA",
+      "expectedGoLabel": "Hoopa Déchaîné",
+      "nameFr": "Hoopa Déchaîné",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ORICORIO_BAILE": {
+      "speciesId": "ORICORIO",
+      "expectedGoLabel": "Style Flamenco",
+      "nameFr": "Style Flamenco",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ORICORIO_PAU": {
+      "speciesId": "ORICORIO",
+      "expectedGoLabel": "Style Hula",
+      "nameFr": "Style Hula",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ORICORIO_POMPOM": {
+      "speciesId": "ORICORIO",
+      "expectedGoLabel": "Style Pom-Pom",
+      "nameFr": "Style Pom-Pom",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ORICORIO_SENSU": {
+      "speciesId": "ORICORIO",
+      "expectedGoLabel": "Style Buyô",
+      "nameFr": "Style Buyô",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "LYCANROC_DUSK": {
+      "speciesId": "LYCANROC",
+      "expectedGoLabel": "Forme Crépusculaire",
+      "nameFr": "Forme Crépusculaire",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "LYCANROC_MIDDAY": {
+      "speciesId": "LYCANROC",
+      "expectedGoLabel": "Forme Diurne",
+      "nameFr": "Forme Diurne",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "LYCANROC_MIDNIGHT": {
+      "speciesId": "LYCANROC",
+      "expectedGoLabel": "Forme Nocturne",
+      "nameFr": "Forme Nocturne",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "NECROZMA_DAWN_WINGS": {
+      "speciesId": "NECROZMA",
+      "expectedGoLabel": "Ailes de l’Aurore",
+      "nameFr": "Ailes de l’Aurore",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "NECROZMA_DUSK_MANE": {
+      "speciesId": "NECROZMA",
+      "expectedGoLabel": "Crinière du Couchant",
+      "nameFr": "Crinière du Couchant",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "MORPEKO_FULL_BELLY": {
+      "speciesId": "MORPEKO",
+      "expectedGoLabel": "Mode Rassasié",
+      "nameFr": "Mode Rassasié",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "MORPEKO_HANGRY": {
+      "speciesId": "MORPEKO",
+      "expectedGoLabel": "Mode Affamé",
+      "nameFr": "Mode Affamé",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ZACIAN_CROWNED_SWORD": {
+      "speciesId": "ZACIAN",
+      "expectedGoLabel": "Épée Suprême",
+      "nameFr": "Épée Suprême",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ZACIAN_HERO": {
+      "speciesId": "ZACIAN",
+      "expectedGoLabel": "Héros Aguerri",
+      "nameFr": "Héros Aguerri",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ZAMAZENTA_CROWNED_SHIELD": {
+      "speciesId": "ZAMAZENTA",
+      "expectedGoLabel": "Bouclier Suprême",
+      "nameFr": "Bouclier Suprême",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ZAMAZENTA_HERO": {
+      "speciesId": "ZAMAZENTA",
+      "expectedGoLabel": "Héros Aguerri",
+      "nameFr": "Héros Aguerri",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "ETERNATUS_ETERNAMAX": {
+      "speciesId": "ETERNATUS",
+      "expectedGoLabel": "Infinimax",
+      "nameFr": "Infinimax",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "OINKOLOGNE_FEMALE": {
+      "speciesId": "OINKOLOGNE",
+      "expectedGoLabel": "Femelle",
+      "nameFr": "Femelle",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "MAUSHOLD_FAMILY_OF_FOUR": {
+      "speciesId": "MAUSHOLD",
+      "expectedGoLabel": "Famille de Quatre",
+      "nameFr": "Famille de Quatre",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "MAUSHOLD_FAMILY_OF_THREE": {
+      "speciesId": "MAUSHOLD",
+      "expectedGoLabel": "Famille de Trois",
+      "nameFr": "Famille de Trois",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    },
+    "PALAFIN_HERO": {
+      "speciesId": "PALAFIN",
+      "expectedGoLabel": "Forme Super",
+      "nameFr": "Forme Super",
+      "source": "Provided French GO APK/Remote localization snapshot; exact string reviewed"
+    }
+  }
+}

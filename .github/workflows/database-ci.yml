@@ -1,0 +1,31 @@
+name: Database validation
+
+on:
+  push:
+    branches: ['feat/game-master-database']
+    paths:
+      - 'tools/game-master/**'
+      - '.github/workflows/database-ci.yml'
+      - '.github/workflows/update-database.yml'
+  pull_request:
+    paths:
+      - 'tools/game-master/**'
+      - '.github/workflows/database-ci.yml'
+      - '.github/workflows/update-database.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch pinned sources and validate the database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/game-master/sync_database.py --output "$RUNNER_TEMP/pokego-review"
