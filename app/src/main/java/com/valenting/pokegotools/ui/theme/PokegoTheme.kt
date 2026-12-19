@@ -20,8 +20,9 @@ private val LightColors = lightColorScheme(
     tertiary = Color(0xFF4A607F), onTertiary = Color.White,
     tertiaryContainer = Color(0xFFD8E6FC), onTertiaryContainer = Color(0xFF14264A),
     background = Color(0xFFFFCB05), onBackground = Color(0xFF14264A),
-    surface = Color(0xFFFFF5CC), onSurface = Color(0xFF14264A),
-    surfaceVariant = Color(0xFFFFE799), onSurfaceVariant = Color(0xFF33435F),
+    // Light panels are a step above the background; completed fields are lighter still.
+    surface = Color(0xFFFFE799), onSurface = Color(0xFF14264A),
+    surfaceVariant = Color(0xFFFFF5CC), onSurfaceVariant = Color(0xFF33435F),
     surfaceContainerLowest = Color(0xFFFFFBEC), surfaceContainerLow = Color(0xFFFFF8D9),
     surfaceContainer = Color(0xFFFFF1BB), surfaceContainerHigh = Color(0xFFFFEBA7),
     surfaceContainerHighest = Color(0xFFFFE28B), outline = Color(0xFF6D694D)
