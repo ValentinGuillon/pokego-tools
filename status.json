@@ -7,8 +7,8 @@
     "temporaryVariants": 61
   },
   "gameMasterTimestampMs": 1787902550208,
-  "lastCheckResult": "initial-candidate",
-  "lastSuccessfulCheckAt": "2026-12-19T04:03:28Z",
+  "lastCheckResult": "sources-unchanged",
+  "lastSuccessfulCheckAt": "2026-12-19T04:04:37Z",
   "lastSuccessfulExtractionAt": "2026-12-19T04:03:28Z",
   "lastValidatedContentSha256": "06c5122852f2373c77f4408fbd83df90cbc620a1dbd141b80b9d3aedfb1dd26d",
   "pendingReview": [
@@ -18,7 +18,7 @@
     "Review temporary evolution availability and generated French names"
   ],
   "pipelineSha256": "487bb04f165915099cb997351dabba684b70fa79de720d114636c0af05ba5585",
-  "publicationDecision": "blocked-review-only",
+  "publicationDecision": "no-action",
   "publicationEnabled": false,
   "sourceMode": "github",
   "sources": {
