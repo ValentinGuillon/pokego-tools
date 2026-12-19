@@ -44,6 +44,17 @@ jobs:
             args+=(--force)
           fi
           python3 tools/game-master/sync_database.py "${args[@]}"
+      - name: Verify delivery preview when a candidate was extracted
+        run: |
+          if [[ -f "$RUNNER_TEMP/pokego-review/app-database.json" ]]; then
+            python3 tools/game-master/delivery.py prepare \
+              --candidate "$RUNNER_TEMP/pokego-review" \
+              --output "$RUNNER_TEMP/pokego-delivery-preview"
+            python3 tools/game-master/delivery.py verify \
+              --directory "$RUNNER_TEMP/pokego-delivery-preview"
+          else
+            echo 'No new candidate; delivery preview skipped.'
+          fi
       - name: Save successful check status (not the database)
         run: |
           python3 tools/game-master/state_branch.py write \
