@@ -43,5 +43,33 @@ The app checks both SHA-256 fingerprints, both size limits, gzip decoding,
 manifest status/path/version, required fields and catalog relationships.
 These checks ensure consistency/integrity, not authenticity from an untrusted
 server. Network checks, atomic installation into private app storage, updates,
-final UI and combat formulas are later stages. No internet permission or
+final UI are later stages. No internet permission or
 credential has been added. Re-run the generator to refresh the local debug APK.
+
+## Stage 15: Shared calculation engines
+
+The `calculation` package is independent of Android UI and uses the loaded
+catalog. No new dependency or database schema is needed.
+
+- `TypeConfiguration.of` canonicalizes distinct dual types, so order never
+  creates duplicate combinations. `TypeRelations` multiplies incoming type
+  factors per configuration, gives outgoing factors per distinct attack type,
+  and computes defensive (minimum) / offensive (maximum) coverage. Empty
+  selections produce no results. Attack coverage targets single defending types.
+- `Charging` follows `tools/game-master/mechanics.py` for ordinary PvP moves:
+  exact integer fast-move uses and time in milliseconds, energy cap and
+  leftover energy, from zero or a specified starting energy. The sequence
+  returns null if the requested sequence cannot be reached. Zero gain is
+  supported, including when enough energy is already stored. No charged move
+  animation, opponent action, Rocket stun, switching, shield or buff simulation
+  is included. Only Name Giver rounds the initial charge up to whole seconds.
+- `ChargePairs` builds distinct compatible fast/charged pairs from explicit
+  move groups, or accepts an independent custom pair from the selectable PvP
+  library. The caller chooses groups; no availability is inferred.
+- `CombatStats` adds IVs to base stats and applies the catalog's Shadow attack
+  and defense factors without intermediate rounding. It exposes the legacy
+  whole attack and average defense/stamina values (not level-scaled HP) and
+  circled IV symbols. STAB-adjusted move power is separate from actual damage.
+  The final nickname format and UI remain for later stages.
+
+Run `./gradlew :app:testDebugUnitTest` for the calculation regression tests.
