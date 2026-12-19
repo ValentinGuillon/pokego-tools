@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_loading">Chargement de la base hors ligne…</string>
+    <string name="database_missing">Aucune base locale installée</string>
+    <string name="database_invalid">Échec de la validation de la base</string>
+    <string name="database_ready">Base prête : %1$d espèces · %2$d formes · %3$d attaques</string>
+</resources>

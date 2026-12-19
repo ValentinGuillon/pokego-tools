@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_loading">Loading offline database…</string>
+    <string name="database_missing">No local database installed</string>
+    <string name="database_invalid">Database validation failed</string>
+    <string name="database_ready">Database ready: %1$d species · %2$d forms · %3$d moves</string>
+</resources>
