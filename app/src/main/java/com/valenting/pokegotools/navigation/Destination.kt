@@ -10,7 +10,14 @@ enum class Destination(val key: String) {
     POKEMON_LIBRARY("pokemon-library");
 
     companion object {
-        val tools: List<Destination> = entries.filter { it != HOME }
+        // Display order is independent of route keys and enum declaration order.
+        val tools: List<Destination> = listOf(
+            TYPE_RELATIONS,
+            CHARGED_ATTACK_TIME,
+            NAME_GIVER,
+            MOVE_LIBRARY,
+            POKEMON_LIBRARY
+        )
 
         fun fromKey(key: String): Destination = entries.firstOrNull { it.key == key } ?: HOME
     }

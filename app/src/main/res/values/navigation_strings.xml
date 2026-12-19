@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_brand" translatable="false">POKEGO\nTools</string>
+    <string name="nav_back">Back</string>
+    <string name="nav_menu">More options</string>
+    <string name="nav_return_home">Return to Home</string>
+    <string name="nav_close">Close</string>
+    <string name="theme_switch_light">Light mode</string>
+    <string name="theme_switch_dark">Dark mode</string>
+    <string name="language_switch">Language: %1$s</string>
+    <string name="database_information">Database information</string>
+    <string name="database_game_master_date">Game Master: %1$s</string>
+    <string name="database_date_unknown">Unknown</string>
+    <string name="database_schema">Database schema: %1$d</string>
+    <string name="database_preview_only">Local development preview (not published)</string>
+    <string name="database_publication_date">Published: %1$s</string>
+    <string name="database_updates_later">Automatic updates and changelog will be added in a later stage.</string>
+</resources>

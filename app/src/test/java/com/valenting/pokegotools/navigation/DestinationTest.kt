@@ -21,4 +21,15 @@ class DestinationTest {
         assertEquals(5, Destination.tools.size)
         assertFalse(Destination.tools.contains(Destination.HOME))
     }
+
+    @Test fun homeToolsFollowRequestedOrder() {
+        assertEquals(listOf(
+            Destination.TYPE_RELATIONS,
+            Destination.CHARGED_ATTACK_TIME,
+            Destination.NAME_GIVER,
+            Destination.MOVE_LIBRARY,
+            Destination.POKEMON_LIBRARY
+        ), Destination.tools)
+    }
+
 }
