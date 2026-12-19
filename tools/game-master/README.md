@@ -428,7 +428,7 @@ needed for these previews. Do not commit generated files or share secrets.
 registered only on `ValentinGuillon/pokego-tools-data`; the corresponding private
 key is the `DATA_DEPLOY_KEY` Actions secret in the source repository. Never
 commit, print in CI logs, or distribute the private key. Revoke and replace it
-if compromised. The separate regular validation/monitoring jobs do not use it.
+if compromised. At Stage 10, the regular validation/monitoring jobs do not use it. Stage 11 permits the monitoring job to use it only after both publication gates pass.
 
 The smoke test writes only `publication-test/manifest.json` and
 `publication-test/fixture.json.gz` in the data repository. It does not read or
@@ -438,3 +438,45 @@ authentication from the resulting immutable commit and verifies them. A repeat
 execution verifies the same files without making another commit. The synthetic
 manifest is deliberately incompatible with the application database manifest.
 The root application manifest and actual distribution gate remain untouched.
+
+## Stage 11: Gated automatic publication
+
+The weekly/manual `Check database updates` workflow now includes the real
+publication path, but it is **disabled by default**. The first gate is a
+repository Actions variable named `DATA_PUBLICATION_APPROVED`, with the exact
+value `true`. Do not create or enable it until redistribution permission has
+been established. Independently, the extraction audit must explicitly report
+`publicationReady: true` and no pending review items. The current extractor
+still reports `publicationReady: false` and a list of unresolved review items.
+Setting the variable alone cannot enable publication. The monitoring workflow
+continues running with the gate closed; no deploy key is used in that case.
+
+The publisher checks the actual verified root manifest of the data repository,
+not the last validated candidate hash from `database-state`. If content was
+already validated but never published, it can force a new pinned extraction
+and validation. If the published content already matches, it verifies the
+existing publication without changing it. The data checkout must be clean,
+point to the expected remote and match the current main tip. A new snapshot
+and root manifest are committed together, with an ordinary fast-forward push;
+all previous immutable snapshots and the synthetic test fixture are retained.
+Public download verification uses an immutable commit URL, without credentials.
+A failed push cannot change the prior public manifest. If verification fails
+after a successful push, the commit is already complete; a later workflow run
+will recheck it. The source-check status is written only after a successful
+workflow, including when publication is deliberately blocked. Its review-only
+status fields describe extraction, not the public publication: the root
+manifest of the data repository remains the authority for published versions.
+The scheduled and synthetic publication workflows share a concurrency group.
+
+Local gate check (no network or credential needed for this command):
+
+```sh
+python3 tools/game-master/publish.py gate --status /tmp/pokego-delivery-preview-candidate/status.json
+```
+
+Use a status file from a pinned GitHub-source check for the gate command;
+local source status is intentionally ineligible. With the variable absent,
+expect `blocked-approval` on GitHub. All publication integration tests use a
+small synthetic catalog and isolated local Git repositories, not the public
+repository. No actual game data is published by the current workflows. The
+separate synthetic publication test remains available to verify the deploy key.
