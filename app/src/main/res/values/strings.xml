@@ -1,4 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Pokego Tools</string>
-    <string name="back_home">X</string>
+    <string name="name_giver">Name Giver</string>
+    <string name="type_relations">Type Relations</string>
+    <string name="charged_attack_time">Charged Attack Time</string>
+    <string name="move_library">Move Library</string>
+    <string name="pokemon_library">Pokémon Library</string>
+    <string name="home">Home</string>
+    <string name="foundation_ready">Compose foundation — development preview</string>
+    <string name="tool_placeholder">This tool will be implemented in a later development stage.</string>
 </resources>

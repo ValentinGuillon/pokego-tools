@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pokego Tools</string>
+    <string name="name_giver">Générateur de noms</string>
+    <string name="type_relations">Relations de types</string>
+    <string name="charged_attack_time">Temps de charge</string>
+    <string name="move_library">Bibliothèque des attaques</string>
+    <string name="pokemon_library">Bibliothèque des Pokémon</string>
+    <string name="home">Accueil</string>
+    <string name="foundation_ready">Base Compose — aperçu de développement</string>
+    <string name="tool_placeholder">Cet outil sera implémenté lors d’une prochaine étape de développement.</string>
+</resources>
