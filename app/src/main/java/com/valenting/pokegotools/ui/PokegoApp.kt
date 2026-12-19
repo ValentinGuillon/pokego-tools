@@ -1,5 +1,6 @@
 package com.valenting.pokegotools.ui
 
+import android.content.pm.ApplicationInfo
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -17,12 +18,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -30,6 +34,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.valenting.pokegotools.R
 import com.valenting.pokegotools.navigation.Destination
+import com.valenting.pokegotools.data.CatalogRepository
+import com.valenting.pokegotools.data.DatabaseState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private fun Destination.titleId(): Int = when (this) {
     Destination.HOME -> R.string.app_name
@@ -43,6 +51,14 @@ private fun Destination.titleId(): Int = when (this) {
 // A deliberately small smoke-test shell, not the final navigation implementation.
 @Composable
 fun PokegoApp() {
+    val context = LocalContext.current.applicationContext
+    val repository = remember(context) {
+        CatalogRepository(context.assets, context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0)
+    }
+    var databaseState by remember(repository) { mutableStateOf<DatabaseState>(DatabaseState.Loading) }
+    LaunchedEffect(repository) {
+        databaseState = withContext(Dispatchers.IO) { repository.load() }
+    }
     var route by rememberSaveable { mutableStateOf(Destination.HOME.key) }
     val destination = Destination.fromKey(route)
     BackHandler(enabled = destination != Destination.HOME) { route = Destination.HOME.key }
@@ -80,6 +96,7 @@ fun PokegoApp() {
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
+                DatabaseStatus(databaseState)
                 for (tool in Destination.tools) {
                     Button(
                         onClick = { route = tool.key },
@@ -100,4 +117,20 @@ fun PokegoApp() {
             }
         }
     }
+}
+
+/** Temporary development status, replaced by the final database UI in a later stage. */
+@Composable
+private fun DatabaseStatus(state: DatabaseState) {
+    val text = when (state) {
+        DatabaseState.Loading -> stringResource(R.string.database_loading)
+        DatabaseState.Missing -> stringResource(R.string.database_missing)
+        is DatabaseState.Invalid -> stringResource(R.string.database_invalid)
+        is DatabaseState.Ready -> {
+            val c = state.database.catalog.counts
+            stringResource(R.string.database_ready, c.species, c.forms, c.moves)
+        }
+    }
+    Text(text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+        modifier = Modifier.testTag("database-status"))
 }

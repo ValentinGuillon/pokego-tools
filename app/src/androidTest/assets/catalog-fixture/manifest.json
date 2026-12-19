@@ -1,0 +1,21 @@
+{
+  "compressedSha256": "9d11fd77ef044cc955189a9ca41f75c5d6c3cd227d3772384f3a2815b6c1a587",
+  "compressedSizeBytes": 1392,
+  "contentSha256": "3f75ce35dca285cba648e1ac72717fdb16f55cb65b521ca56e602e62b910a87d",
+  "counts": {
+    "combatProfiles": 3,
+    "forms": 4,
+    "moves": 4,
+    "species": 3,
+    "temporaryVariants": 1
+  },
+  "databaseFile": "snapshots/3f75ce35dca285cba648e1ac72717fdb16f55cb65b521ca56e602e62b910a87d.json.gz",
+  "deliveryVersion": 1,
+  "encoding": "gzip",
+  "gameMasterTimestampMs": 1,
+  "publishedAt": null,
+  "schemaVersion": 1,
+  "sizeBytes": 9798,
+  "sourceDates": {},
+  "status": "preview-only"
+}
