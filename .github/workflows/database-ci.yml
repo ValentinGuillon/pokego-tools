@@ -2,7 +2,7 @@ name: Database validation
 
 on:
   push:
-    branches: ['feat/game-master-database']
+    branches: ['feat/game-master-database', 'feat/database-*']
     paths:
       - 'tools/game-master/**'
       - '.github/workflows/database-ci.yml'
@@ -29,3 +29,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/game-master/sync_database.py --output "$RUNNER_TEMP/pokego-review"
+      - name: Verify the database delivery preview
+        run: |
+          python3 tools/game-master/delivery.py prepare \
+            --candidate "$RUNNER_TEMP/pokego-review" \
+            --output "$RUNNER_TEMP/pokego-delivery-preview"
+          python3 tools/game-master/delivery.py verify \
+            --directory "$RUNNER_TEMP/pokego-delivery-preview"

@@ -388,3 +388,35 @@ record the successful check. If GitHub blocks workflow writes, check repository
 or organization Actions settings; do not create or embed a personal token.
 The hosted runs require actual GitHub network access and have not yet been
 executed in the offline development environment.
+
+## Stage 9: Database delivery contract (local preview)
+
+The future dedicated `pokego-tools-data` repository will contain a small root
+`manifest.json` and immutable `snapshots/<content-sha256>.json.gz` objects. A
+publication will update the root manifest and add its referenced snapshot in
+one ordinary Git commit. Keeping earlier objects avoids broken downloads if a
+client reads an old manifest just before a new publication. The app will verify
+compressed and uncompressed lengths, SHA-256 hashes, supported schema and
+catalog relationships before replacing its installed database. Publication
+dates are distinct from source change dates and check dates. Identical content
+does not change the manifest or publication date. A later source check can
+update check metadata in the independent state branch without replacing data.
+
+Local preview (using a newly extracted candidate from `sync_database.py`):
+
+```sh
+python3 tools/game-master/delivery.py prepare --candidate /path/to/candidate --output /tmp/pokego-delivery-preview
+python3 tools/game-master/delivery.py verify --directory /tmp/pokego-delivery-preview
+```
+
+Preview manifests have `status: preview-only` and `publishedAt: null`. The
+verification command with `--published-only` rejects them. The program and
+both Actions workflows **do not push, upload, or publish** this data. A future
+publication integration must explicitly approve distribution, use a reviewed
+candidate with no outstanding review items, retrieve pinned upstream sources,
+and push only to the dedicated data repository. An initial empty repository
+can be prepared independently. PokeMiners' repositories describe their data
+as educational-use material owned by the respective rights holders; that is
+not a redistribution license. Verify permission and the catalog availability
+and form-label policy before enabling actual publication. No credentials are
+needed for these previews. Do not commit generated files or share secrets.
