@@ -420,3 +420,21 @@ as educational-use material owned by the respective rights holders; that is
 not a redistribution license. Verify permission and the catalog availability
 and form-label policy before enabling actual publication. No credentials are
 needed for these previews. Do not commit generated files or share secrets.
+
+## Stage 10: Cross-repository publication smoke test
+
+`test-database-publication.yml` is manual-only and runs on the main branch of
+`ValentinGuillon/pokego-tools`. It uses a dedicated write-enabled SSH deploy key
+registered only on `ValentinGuillon/pokego-tools-data`; the corresponding private
+key is the `DATA_DEPLOY_KEY` Actions secret in the source repository. Never
+commit, print in CI logs, or distribute the private key. Revoke and replace it
+if compromised. The separate regular validation/monitoring jobs do not use it.
+
+The smoke test writes only `publication-test/manifest.json` and
+`publication-test/fixture.json.gz` in the data repository. It does not read or
+copy any Game Master or extracted Pokemon records. It makes a single normal
+commit and push if the fixture is new, then downloads both files without
+authentication from the resulting immutable commit and verifies them. A repeat
+execution verifies the same files without making another commit. The synthetic
+manifest is deliberately incompatible with the application database manifest.
+The root application manifest and actual distribution gate remain untouched.
